@@ -1,6 +1,6 @@
 # revancha-frontend
 
-Installable web app of Revancha: React, Vite, Tailwind, TanStack Query and i18next. `worker/` is the Cloudflare Worker that serves the files and forwards `/api/*` to `revancha-backend`. Product rules and shared decisions live in `revancha-workspace`.
+Installable web app of Revancha: React, Vite, Tailwind, TanStack Query and i18next. Cloudflare Pages serves the files at https://revancha.pages.dev, and `functions/` forwards `/api/*` to `revancha-backend`. Product rules and shared decisions live in `revancha-workspace`.
 
 ## Run
 
