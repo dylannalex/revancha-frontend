@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fredoka';
+@import '@fontsource-variable/nunito';
+
+@theme {
+  --font-sans: 'Nunito Variable', system-ui, sans-serif;
+  --font-display: 'Fredoka Variable', 'Nunito Variable', sans-serif;
+  --color-table: var(--table);
+  --color-tile: var(--tile);
+  --color-inset: var(--inset);
+  --color-ink: var(--ink);
+  --color-edge: var(--edge);
+  --color-muted: var(--muted);
+  --color-wheat: #f0bd4a;
+  --color-brick: #c9533b;
+  --color-forest: #3f8056;
+  --color-pasture: #a3c76d;
+  --color-ore: #8593a5;
+  --color-lake: #4aa3b5;
+  --color-coal: #1d2b38;
+  --color-danger: var(--danger);
+}
+
+:root {
+  color-scheme: light;
+  --table: #bfe0e2;
+  --tile: #ffffff;
+  --inset: #e8f3f3;
+  --ink: #1d2b38;
+  --edge: #1d2b38;
+  --muted: #4c5f6d;
+  --danger: #a93822;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --table: #10242f;
+    --tile: #1c3644;
+    --inset: #142b37;
+    --ink: #eef5f5;
+    --edge: #061219;
+    --muted: #a9bfc8;
+    --danger: #ff9d87;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-table font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-lake);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(6 18 25 / 0.6);
+  }
+}
+
+@layer components {
+  .tile {
+    @apply rounded-2xl border-2 border-edge bg-tile;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-xl border-2 border-edge bg-inset px-3 text-base text-ink placeholder:text-muted;
+  }
+  .piece {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-b-[5px] border-edge px-4 font-display font-medium transition-[border-width,margin] duration-75;
+  }
+  .piece:active:not(:disabled) {
+    @apply mt-[3px] border-b-2;
+  }
+  .piece:disabled {
+    @apply opacity-60;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
