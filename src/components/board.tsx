@@ -185,7 +185,7 @@ export const ScoreTrack = ({
               width={spaceSize - 3}
               height={spaceSize - 3}
               rx="7"
-              fill={isTarget ? '#c9533b' : spaceFills[space % spaceFills.length]}
+              fill={isTarget ? '#cdbdec' : spaceFills[space % spaceFills.length]}
               stroke={ink}
               strokeWidth="2.5"
             />
@@ -194,7 +194,7 @@ export const ScoreTrack = ({
               y={y + 16}
               fontSize="10"
               fontWeight="800"
-              fill={isTarget ? '#fff' : ink}
+              fill={ink}
             >
               {space * step}
             </text>
